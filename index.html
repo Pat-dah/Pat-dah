@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mini E-Learning Platform</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f7f9fb;
+      margin: 0;
+      padding: 0;
+      color: #333;
+    }
+
+    header {
+      background-color: #2563eb;
+      color: white;
+      text-align: center;
+      padding: 1rem 0;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 800px;
+      margin: 2rem auto;
+    }
+
+    .course-card {
+      background: white;
+      border-radius: 8px;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+      padding: 1rem 1.5rem;
+      margin-bottom: 1rem;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .course-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+    }
+
+    h2, h3 {
+      color: #1e3a8a;
+    }
+
+    button {
+      background-color: #2563eb;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      padding: 0.5rem 1rem;
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: background-color 0.2s ease;
+    }
+
+    button:hover {
+      background-color: #1d4ed8;
+    }
+
+    .back-btn {
+      background-color: #6b7280;
+      margin-bottom: 1rem;
+    }
+
+    .back-btn:hover {
+      background-color: #4b5563;
+    }
+
+    .progress {
+      background-color: #e5e7eb;
+      border-radius: 10px;
+      overflow: hidden;
+      margin-top: 0.5rem;
+    }
+
+    .progress-bar {
+      height: 10px;
+      background-color: #2563eb;
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+
+    ul {
+      list-style-type: none;
+      padding-left: 0;
+    }
+
+    li {
+      background: #f1f5f9;
+      padding: 0.5rem;
+      border-radius: 5px;
+      margin-bottom: 0.3rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Mini E-Learning Platform</h1>
+  </header>
+
+  <div class="container" id="app"></div>
+
+  <script>
+    // Sample course data
+    const courses = [
+      {
+        id: 1,
+        title: "Introduction to HTML",
+        description: "Learn the basics of HTML for structuring web pages.",
+        lessons: ["What is HTML?", "HTML Elements", "Creating Your First Page"],
+        completed: false,
+      },
+      {
+        id: 2,
+        title: "CSS Fundamentals",
+        description: "Style your web pages using CSS properties and layouts.",
+        lessons: ["Selectors & Properties", "Flexbox", "Responsive Design"],
+        completed: false,
+      },
+      {
+        id: 3,
+        title: "JavaScript Basics",
+        description: "Understand the fundamentals of JavaScript programming.",
+        lessons: ["Variables & Data Types", "Functions", "DOM Manipulation"],
+        completed: false,
+      },
+    ];
+
+    const app = document.getElementById("app");
+
+    function renderHomePage() {
+      app.innerHTML = "<h2>Available Courses</h2>";
+      courses.forEach((course) => {
+        const card = document.createElement("div");
+        card.className = "course-card";
+        card.innerHTML = `
+          <h3>${course.title}</h3>
+          <p>${course.description}</p>
+          <p><strong>Status:</strong> ${
+            course.completed ? "✅ Completed" : "⏳ In Progress"
+          }</p>
+        `;
+        card.onclick = () => renderCourseDetail(course.id);
+        app.appendChild(card);
+      });
+    }
+
+    function renderCourseDetail(id) {
+      const course = courses.find((c) => c.id === id);
+      app.innerHTML = `
+        <button class="back-btn" onclick="renderHomePage()">← Back</button>
+        <h2>${course.title}</h2>
+        <p>${course.description}</p>
+        <h4>Lessons</h4>
+        <ul>
+          ${course.lessons.map((lesson) => `<li>${lesson}</li>`).join("")}
+        </ul>
+        <p><strong>Progress:</strong></p>
+        <div class="progress">
+          <div class="progress-bar" id="progress-bar" style="width: ${
+            course.completed ? "100%" : "50%"
+          }"></div>
+        </div>
+        <br />
+        <button onclick="markCompleted(${course.id})">${
+        course.completed ? "Completed" : "Mark as Completed"
+      }</button>
+      `;
+    }
+
+    function markCompleted(id) {
+      const course = courses.find((c) => c.id === id);
+      course.completed = true;
+      alert(`🎉 You completed "${course.title}"!`);
+      renderCourseDetail(id);
+    }
+
+    // Initial page load
+    renderHomePage();
+  </script>
+</body>
+</html>
